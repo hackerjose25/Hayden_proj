@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable — Campus 360</title>
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+
+<body>
+  <div id="toast"></div>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-icon">🎓</div>
+        <div class="sidebar-brand">Campus <span>360</span></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Main</div>
+        <a href="student-dashboard.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="complaint.html" class="nav-item">
+          <span class="nav-icon">📢</span>
+          <span class="nav-label">Raise Complaint</span>
+        </a>
+        <a href="lab-booking.html" class="nav-item">
+          <span class="nav-icon">💻</span>
+          <span class="nav-label">Lab Booking</span>
+        </a>
+        <a href="leave.html" class="nav-item">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">Leave / OD</span>
+        </a>
+        <a href="track.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Track Requests</span>
+        </a>
+        <a href="cgpa-calculator.html" class="nav-item">
+          <span class="nav-icon">🧮</span>
+          <span class="nav-label">CGPA Calculator</span>
+        </a>
+        <a href="timetable.html" class="nav-item active">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">Timetable</span>
+        </a>
+
+        <div class="sidebar-section-label" style="margin-top:20px">Account</div>
+        <a href="login.html" class="nav-item logout">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-chip">
+          <div class="user-avatar" id="avatarInitial">S</div>
+          <div class="user-info">
+            <div class="user-name" id="userEmail">Student</div>
+            <div class="user-role">Student Account</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">Class Timetable</div>
+        <div class="topbar-right">
+          <span class="topbar-badge">👁️ View Only</span>
+          <span class="topbar-time" id="clock"></span>
+        </div>
+      </header>
+
+      <div class="page-body">
+        <div class="page-header animate-in">
+          <h2>Weekly Timetable 📅</h2>
+          <p>View your department and semester schedule updated by your HOD.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="card animate-in" style="margin-bottom: 24px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="deptFilter">Department</label>
+              <select id="deptFilter" class="form-control" onchange="loadTimetable()">
+                <option value="CSE">CSE</option>
+                <option value="ECE">ECE</option>
+                <option value="EEE">EEE</option>
+                <option value="MECH">MECH</option>
+                <option value="IT">IT</option>
+                <option value="AI&DS">AI&amp;DS</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="semFilter">Semester</label>
+              <select id="semFilter" class="form-control" onchange="loadTimetable()">
+                <option value="Sem 1">Sem 1</option>
+                <option value="Sem 2">Sem 2</option>
+                <option value="Sem 3">Sem 3</option>
+                <option value="Sem 4">Sem 4</option>
+                <option value="Sem 5">Sem 5</option>
+                <option value="Sem 6">Sem 6</option>
+                <option value="Sem 7">Sem 7</option>
+                <option value="Sem 8">Sem 8</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="loadTimetable()">Refresh</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Grid -->
+        <div class="panel animate-in">
+          <div class="panel-header">
+            <h3>🗓️ Weekly Schedule</h3>
+            <span class="topbar-badge">Periods 1 - 7</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Period 1<br><small style="font-weight:400; color:var(--text-muted)">09:00 - 09:50</small></th>
+                  <th>Period 2<br><small style="font-weight:400; color:var(--text-muted)">09:50 - 10:40</small></th>
+                  <th>Period 3<br><small style="font-weight:400; color:var(--text-muted)">11:00 - 11:50</small></th>
+                  <th>Period 4<br><small style="font-weight:400; color:var(--text-muted)">11:50 - 12:40</small></th>
+                  <th>Period 5<br><small style="font-weight:400; color:var(--text-muted)">01:30 - 02:20</small></th>
+                  <th>Period 6<br><small style="font-weight:400; color:var(--text-muted)">02:20 - 03:10</small></th>
+                  <th>Period 7<br><small style="font-weight:400; color:var(--text-muted)">03:10 - 04:00</small></th>
+                </tr>
+              </thead>
+              <tbody id="timetableGridBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/mobile.js"></script>
+  <script src="js/timetable.js"></script>
+  <script>
+    function tick() {
+      const clock = document.getElementById('clock');
+      if (clock) {
+        clock.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+    document.addEventListener('DOMContentLoaded', () => initTimetable({ editable: false }));
+  </script>
+</body>
+
+</html>

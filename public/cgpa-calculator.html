@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGPA Calculator — Campus 360</title>
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+
+<body>
+  <div id="toast"></div>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-icon">🎓</div>
+        <div class="sidebar-brand">Campus <span>360</span></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Main</div>
+        <a href="student-dashboard.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="complaint.html" class="nav-item">
+          <span class="nav-icon">📢</span>
+          <span class="nav-label">Raise Complaint</span>
+        </a>
+        <a href="lab-booking.html" class="nav-item">
+          <span class="nav-icon">💻</span>
+          <span class="nav-label">Lab Booking</span>
+        </a>
+        <a href="leave.html" class="nav-item">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">Leave / OD</span>
+        </a>
+        <a href="track.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Track Requests</span>
+        </a>
+        <a href="cgpa-calculator.html" class="nav-item active">
+          <span class="nav-icon">🧮</span>
+          <span class="nav-label">CGPA Calculator</span>
+        </a>
+        <a href="timetable.html" class="nav-item">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">Timetable</span>
+        </a>
+
+        <div class="sidebar-section-label" style="margin-top:20px">Account</div>
+        <a href="login.html" class="nav-item logout">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-chip">
+          <div class="user-avatar" id="avatarInitial">S</div>
+          <div class="user-info">
+            <div class="user-name" id="userEmail">Student</div>
+            <div class="user-role">Student Account</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">CGPA Calculator</div>
+        <div class="topbar-right">
+          <span class="topbar-badge">🧮 Grade Scale: 10-Point</span>
+          <span class="topbar-time" id="clock"></span>
+        </div>
+      </header>
+
+      <div class="page-body">
+        <div class="page-header animate-in">
+          <h2>SGPA &amp; CGPA Calculator 🧮</h2>
+          <p>Calculate your current semester GPA and cumulative CGPA using credits and grades.</p>
+        </div>
+
+        <!-- Live Result Stats -->
+        <div class="stat-grid">
+          <div class="stat-card animate-in" style="--card-color:rgba(99,102,241,0.06)">
+            <div class="stat-icon purple">📘</div>
+            <div class="stat-body">
+              <div class="stat-label">Semester GPA (SGPA)</div>
+              <div class="stat-value" id="sgpaValue">0.00</div>
+            </div>
+          </div>
+          <div class="stat-card animate-in" style="--card-color:rgba(16,185,129,0.06)">
+            <div class="stat-icon green">🎯</div>
+            <div class="stat-body">
+              <div class="stat-label">Cumulative CGPA</div>
+              <div class="stat-value" id="cgpaValue">0.00</div>
+            </div>
+          </div>
+          <div class="stat-card animate-in" style="--card-color:rgba(14,165,233,0.06)">
+            <div class="stat-icon blue">⚖️</div>
+            <div class="stat-body">
+              <div class="stat-label">Total Credits</div>
+              <div class="stat-value" id="totalCreditsValue">0</div>
+            </div>
+          </div>
+          <div class="stat-card animate-in" style="--card-color:rgba(245,158,11,0.06)">
+            <div class="stat-icon amber">📈</div>
+            <div class="stat-body">
+              <div class="stat-label">Est. Percentage</div>
+              <div class="stat-value" id="percentageValue">0.0%</div>
+              <div class="stat-delta" style="color:var(--text-muted)">CGPA × 9.5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous Semesters (Optional) -->
+        <div class="card animate-in" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h3>Previous Semesters (Optional)</h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Leave blank to calculate current semester only</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="prevCgpa">Previous CGPA (0 - 10)</label>
+              <input type="number" id="prevCgpa" class="form-control" min="0" max="10" step="0.01" placeholder="e.g. 8.45" oninput="calculateCGPA()">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="prevCredits">Previous Total Credits</label>
+              <input type="number" id="prevCredits" class="form-control" min="0" max="300" step="0.5" placeholder="e.g. 84" oninput="calculateCGPA()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Subjects Table -->
+        <div class="card animate-in">
+          <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <h3>Current Semester Subjects</h3>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="btn btn-primary" onclick="addSubject()">+ Add Subject</button>
+              <button type="button" class="btn" style="background: rgba(255,255,255,0.08); color: var(--text-primary); border: 1px solid var(--border);" onclick="resetCalculator()">Reset</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="overflow-x: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Credits</th>
+                  <th>Grade</th>
+                  <th>Points</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="subjectRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/mobile.js"></script>
+  <script src="js/cgpa.js"></script>
+  <script>
+    function tick() {
+      const clock = document.getElementById('clock');
+      if (clock) {
+        clock.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+
+</html>

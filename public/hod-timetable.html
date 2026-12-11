@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOD Timetable — Campus 360</title>
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+
+<body>
+  <div id="toast"></div>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-icon">👨‍🏫</div>
+        <div class="sidebar-brand">Campus <span>360</span></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Management</div>
+        <a href="hod-dashboard.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="hod-leaves.html" class="nav-item">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">Leave Requests</span>
+        </a>
+        <a href="hod-complaints.html" class="nav-item">
+          <span class="nav-icon">📢</span>
+          <span class="nav-label">Complaints</span>
+        </a>
+        <a href="hod-lab-bookings.html" class="nav-item">
+          <span class="nav-icon">💻</span>
+          <span class="nav-label">Lab Bookings</span>
+        </a>
+        <a href="hod-timetable.html" class="nav-item active">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">Timetable</span>
+        </a>
+
+        <div class="sidebar-section-label" style="margin-top:20px">Account</div>
+        <a href="login.html" class="nav-item logout">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-chip">
+          <div class="user-avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">H</div>
+          <div class="user-info">
+            <div class="user-name">HOD</div>
+            <div class="user-role">HOD Account</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">Manage Timetable</div>
+        <div class="topbar-right">
+          <span class="topbar-badge">✏️ HOD Edit Access</span>
+          <span class="topbar-time" id="clock"></span>
+        </div>
+      </header>
+
+      <div class="page-body">
+        <div class="page-header animate-in">
+          <h2>Department Timetable Editor 📅</h2>
+          <p>Click any cell in the schedule below or use the form to add, update, or remove classes.</p>
+        </div>
+
+        <!-- Department & Semester Filter -->
+        <div class="card animate-in" style="margin-bottom: 24px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="deptFilter">Department</label>
+              <select id="deptFilter" class="form-control" onchange="loadTimetable()">
+                <option value="CSE">CSE</option>
+                <option value="ECE">ECE</option>
+                <option value="EEE">EEE</option>
+                <option value="MECH">MECH</option>
+                <option value="IT">IT</option>
+                <option value="AI&DS">AI&amp;DS</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="semFilter">Semester</label>
+              <select id="semFilter" class="form-control" onchange="loadTimetable()">
+                <option value="Sem 1">Sem 1</option>
+                <option value="Sem 2">Sem 2</option>
+                <option value="Sem 3">Sem 3</option>
+                <option value="Sem 4">Sem 4</option>
+                <option value="Sem 5">Sem 5</option>
+                <option value="Sem 6">Sem 6</option>
+                <option value="Sem 7">Sem 7</option>
+                <option value="Sem 8">Sem 8</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add / Edit Form -->
+        <div class="card animate-in" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h3>Add / Modify Class Slot</h3>
+          </div>
+          <form id="timetableForm" onsubmit="saveTimetableSlot(event)">
+            <input type="hidden" id="slotId">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="slotDay">Day</label>
+                <select id="slotDay" class="form-control" required>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="slotPeriod">Period</label>
+                <select id="slotPeriod" class="form-control" required>
+                  <option value="1">Period 1</option>
+                  <option value="2">Period 2</option>
+                  <option value="3">Period 3</option>
+                  <option value="4">Period 4</option>
+                  <option value="5">Period 5</option>
+                  <option value="6">Period 6</option>
+                  <option value="7">Period 7</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="slotTime">Time Slot</label>
+                <input type="text" id="slotTime" class="form-control" placeholder="e.g. 09:00 - 09:50">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="slotSubject">Subject *</label>
+                <input type="text" id="slotSubject" class="form-control" placeholder="e.g. Data Structures" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="slotFaculty">Faculty</label>
+                <input type="text" id="slotFaculty" class="form-control" placeholder="e.g. Dr. Anita">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="slotRoom">Room / Lab</label>
+                <input type="text" id="slotRoom" class="form-control" placeholder="e.g. CS-101">
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
+              <button type="submit" class="btn btn-primary">Save Slot</button>
+              <button type="button" class="btn" id="deleteSlotBtn" style="display: none; background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.35);" onclick="deleteSelectedSlot()">Delete Slot</button>
+              <button type="button" class="btn" style="background: rgba(255,255,255,0.08); color: var(--text-primary); border: 1px solid var(--border);" onclick="clearSlotForm()">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Weekly Grid -->
+        <div class="panel animate-in">
+          <div class="panel-header">
+            <h3>🗓️ Weekly Schedule (Click a cell to edit)</h3>
+            <span class="topbar-badge">Periods 1 - 7</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Period 1</th>
+                  <th>Period 2</th>
+                  <th>Period 3</th>
+                  <th>Period 4</th>
+                  <th>Period 5</th>
+                  <th>Period 6</th>
+                  <th>Period 7</th>
+                </tr>
+              </thead>
+              <tbody id="timetableGridBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/mobile.js"></script>
+  <script src="js/timetable.js"></script>
+  <script>
+    function tick() {
+      const clock = document.getElementById('clock');
+      if (clock) {
+        clock.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+    document.addEventListener('DOMContentLoaded', () => initTimetable({ editable: true }));
+  </script>
+</body>
+
+</html>

@@ -1,5 +1,5 @@
 {
-  "name": "campus-service-portal",
+  "name": "campus-360",
   "version": "1.0.0",
   "main": "postcss.config.js",
   "scripts": {
@@ -16,7 +16,6 @@
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
-    "google-auth-library": "^10.6.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.23.0"
   },

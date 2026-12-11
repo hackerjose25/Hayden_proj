@@ -1,61 +1,66 @@
 const express = require("express");
 const router = express.Router();
+const mongoose = require("mongoose");
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const { OAuth2Client } = require("google-auth-library");
 
-const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+// SAMPLE NORMAL AUTH (any name + email, password: 1234, role: student | hod | admin)
+async function handleSampleAuth(req, res) {
+  const { name, email, password, role } = req.body;
+  const trimmedName = (name || "").trim();
+  const trimmedEmail = (email || "").trim().toLowerCase();
+  const userRole = ["student", "hod", "admin"].includes(role) ? role : "student";
 
-// GOOGLE LOGIN
-router.post("/google-login", async (req, res) => {
-  const { token } = req.body;
+  if (!trimmedName || !trimmedEmail) {
+    return res.status(400).json({ message: "Please enter both name and email." });
+  }
+
+  if (password !== "1234") {
+    return res.status(401).json({ message: "Invalid password. Please use 1234." });
+  }
 
   try {
-    const ticket = await client.verifyIdToken({
-      idToken: token,
-      audience: process.env.GOOGLE_CLIENT_ID,
-    });
+    let userId = `sample-${userRole}-${Date.now()}`;
 
-    const { name, email, picture } = ticket.getPayload();
-
-    let user = await User.findOne({ email });
-
-    if (!user) {
-      // Create a new user if not exists
-      // Since it's Google login, we don't need a password, 
-      // but the model might require it. We'll use a random placeholder.
-      const hashedPassword = await bcrypt.hash(Math.random().toString(36), 10);
-      user = new User({
-        name,
-        email,
-        password: hashedPassword,
-        profilePicture: picture,
-      });
-      await user.save();
+    if (mongoose.connection.readyState === 1) {
+      let user = await User.findOne({ email: trimmedEmail });
+      if (!user) {
+        const hashedPassword = await bcrypt.hash("1234", 10);
+        user = new User({
+          name: trimmedName,
+          email: trimmedEmail,
+          password: hashedPassword,
+          role: userRole,
+        });
+        await user.save();
+      } else {
+        user.name = trimmedName;
+        user.role = userRole;
+        await user.save();
+      }
+      userId = user._id;
     }
 
-    // CREATE JWT
-    const jwtToken = jwt.sign(
-      { id: user._id },
-      process.env.JWT_SECRET,
+    const token = jwt.sign(
+      { id: userId, role: userRole, email: trimmedEmail, name: trimmedName },
+      process.env.JWT_SECRET || "campus-360-sample-secret",
       { expiresIn: "1d" }
     );
 
-    res.json({
-      token: jwtToken,
-      message: "Google login successful",
-      user: { name: user.name, email: user.email }
+    return res.json({
+      token,
+      message: "Login successful",
+      user: { name: trimmedName, email: trimmedEmail, role: userRole },
     });
-
   } catch (err) {
-    console.error("GOOGLE LOGIN FAIL:", err);
-    res.status(400).json({ 
-      message: "Google verification failed", 
-      error: err.message 
-    });
+    console.error("SAMPLE LOGIN ERROR:", err);
+    return res.status(500).json({ message: "Server error during login." });
   }
-});
+}
+
+router.post("/sample-login", handleSampleAuth);
+router.post("/register", handleSampleAuth);
 
 // LOGIN
 router.post("/login", async (req, res) => {
@@ -92,13 +97,6 @@ router.post("/login", async (req, res) => {
   } catch (err) {
     res.status(500).json({ message: "Server error" });
   }
-});
-
-// REGISTER (DISABLED - ONLY GOOGLE ALLOWED)
-router.post("/register", async (req, res) => {
-  return res.status(403).json({ 
-    message: "Manual registration is disabled to ensure authenticity. Please use Sign in with Google." 
-  });
 });
 
 module.exports = router;

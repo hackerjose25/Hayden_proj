@@ -1,5 +1,5 @@
 /**
- * Smart Campus Portal — Professional Calendar Component
+ * Campus 360 — Professional Calendar Component
  * Reusable logic for rendering a monthly calendar that highlights lab bookings.
  */
 

@@ -29,6 +29,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/complaints", complaintRoutes);
 app.use("/api/lab-bookings", require("./routes/labBookingRoutes"));
 app.use("/api/leaves", require("./routes/leaveRoutes"));
+app.use("/api/timetable", require("./routes/timetableRoutes"));
 app.use("/api/chatbot", require("./routes/chatbotRoutes"));
 
 // start server

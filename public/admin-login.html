@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Campus 360</title>
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+
+<body>
+  <div class="auth-bg">
+    <div id="toast"></div>
+    <div class="auth-card">
+
+      <div class="auth-logo">
+        <div class="logo-icon">🛡️</div>
+        <div class="logo-text">Campus <span>360</span></div>
+      </div>
+
+      <h1 class="auth-title">Admin Portal Login</h1>
+      <p class="auth-subtitle">Sign in as Campus Administrator</p>
+
+      <form id="adminLoginForm" onsubmit="submitSampleAuth(event, {
+        role: 'admin',
+        redirectUrl: 'admin-dashboard.html',
+        defaultLabel: 'Sign In as Admin',
+        loadingLabel: 'Signing in…',
+        successMessage: 'Admin login successful! Redirecting…'
+      })">
+        <div class="form-group">
+          <label class="form-label" for="name">Admin Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Admin Email</label>
+          <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Enter password (1234)" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Sign In as Admin</button>
+      </form>
+
+      <div style="display: flex; justify-content: center; gap: 16px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);">
+        <a href="login.html" style="color: var(--text-secondary); font-size: 0.82rem; text-decoration: none;">Student Login 🎓</a>
+        <span style="color: var(--border);">|</span>
+        <a href="hod-login.html" style="color: var(--text-secondary); font-size: 0.82rem; text-decoration: none;">HOD Login 👨‍🏫</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sample-auth.js"></script>
+</body>
+
+</html>

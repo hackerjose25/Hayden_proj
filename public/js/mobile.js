@@ -1,5 +1,5 @@
 /**
- * Smart Campus Portal — Mobile Layout Manager
+ * Campus 360 — Mobile Layout Manager
  * Handles sidebar toggling and overlay for small screens.
  */
 
